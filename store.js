@@ -351,6 +351,7 @@ const campaignSlides = [
   {
     "theme": "sand",
     "image": "banner-verus-promocoes",
+    "hidden": true,
     "panoramicOnMobile": true,
     "label": "VERUS — Promoções. Ver ofertas.",
     "href": "index.html#promocoes",
@@ -376,7 +377,7 @@ const campaignSlides = [
     "width": 2079,
     "height": 756
   }
-].filter(slide => showFashion || !slide.fashion);
+].filter(slide => !slide.hidden && (showFashion || !slide.fashion));
 let slideIndex = 0;
 let carouselTimer;
 let slideRequest = 0;
