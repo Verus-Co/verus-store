@@ -2077,8 +2077,8 @@ const items = [
     "brand": "French Avenue",
     "kind": "Perfume",
     "typ": "EDP",
-    "size": "100ml",
-    "card": 390.0,
+    "size": "80ml",
+    "card": 395,
     "category": "Perfumes árabes masculino",
     "id": "77",
     "img": "verus-assets/perfume-77.jpg",
@@ -2097,7 +2097,7 @@ const items = [
       "height": 1254,
       "background": "bege"
     },
-    "photoLabel": "Spectre Ghost — French Avenue — 100ml, com frasco e embalagem em fundo bege"
+    "photoLabel": "Spectre Ghost — French Avenue — 80ml, com frasco e embalagem em fundo bege"
   },
   {
     "name": "Stronger With You Intensely",
