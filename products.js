@@ -6085,15 +6085,9 @@ const items = [
     "gallery": [
       {
         "label": "Frente",
-        "src": "verus-assets/catalogo/140.webp",
-        "sourceWidth": 2000,
-        "sourceHeight": 1410,
-        "crop": [
-          217,
-          528,
-          718,
-          718
-        ]
+        "src": "verus-assets/moda-fotos-limpas/140-only-jesus-can-azul-marinho-frente.webp",
+        "width": 850,
+        "height": 850
       }
     ]
   },

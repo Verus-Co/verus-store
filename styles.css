@@ -188,8 +188,9 @@ netlify-badge,[id*="netlify-badge"],[class*="netlify-badge"],iframe[title="Power
 
 /* Dissolução suave entre os banners, sem deslocar o conteúdo da página. */
 .campaign-banners #campaign-slides{display:grid}
-.campaign-banners .campaign-slide{grid-area:1 / 1;opacity:0;visibility:hidden;pointer-events:none;z-index:0;transition:opacity .9s ease-in-out,visibility 0s linear .9s}
-.campaign-banners .campaign-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .9s ease-in-out,visibility 0s linear 0s}
+.campaign-banners .campaign-slide{grid-area:1 / 1;opacity:0;visibility:hidden;pointer-events:none;z-index:0}
+.campaign-banners .campaign-slide.is-outgoing{opacity:1;visibility:visible}
+.campaign-banners .campaign-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .45s ease-in-out}
 @media(prefers-reduced-motion:reduce){.campaign-banners .campaign-slide{transition:none}}
 
 /* Artes próprias para o celular; benefícios exibidos apenas em telas maiores. */
@@ -228,6 +229,7 @@ netlify-badge,[id*="netlify-badge"],[class*="netlify-badge"],iframe[title="Power
 .photo-window.fashion-gallery-photo{display:grid;place-items:center}
 .fashion-crop-frame,.fashion-crop-image{display:block;position:relative;overflow:hidden}
 .fashion-crop-image{width:100%;height:100%}
+.fashion-crop-from-catalog{clip-path:inset(0 round 4%)}
 .other-colors{align-items:stretch;gap:9px}
 .other-colors .color-choice-photo{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:80px;padding:4px;gap:6px;text-align:center;border-radius:4px;font-size:10px}
 .color-choice-photo>.photo-window{width:70px;height:70px;flex-shrink:0;border-radius:2px}
@@ -258,3 +260,124 @@ netlify-badge,[id*="netlify-badge"],[class*="netlify-badge"],iframe[title="Power
 }
 @media(prefers-reduced-motion:reduce){.fashion-card-view,.product-card[data-kind=Roupa] .product-picture,.product-card[data-kind=Roupa] .product-picture::after{transition:none}}
 .product-card[data-kind=Roupa]:hover .product-picture .photo-window{transform:none}
+
+@media (max-width: 600px) {
+  .campaign-banners.campaign-panoramic-mobile .campaign-banner {
+    aspect-ratio: 2.75;
+  }
+}
+
+.kit-product-images {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+.product-gallery > .kit-product-images { min-height: 250px; }
+.kit-product-images > .photo-window {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.kit-savings {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.kit-savings strong { display: block; color: var(--forest); }
+.kit-contents { padding-inline-start: 20px; line-height: 2; }
+#kits .product-card { color: var(--ink); }
+
+.search-form { position: relative; }
+.search-suggestions {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  z-index: 5;
+  max-height: min(320px, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.search-suggestions ul { list-style: none; margin: 0; padding: 4px 0; }
+.search-suggestions li + li { border-top: 1px solid var(--line); }
+.search-suggestions a { display: flex; flex-direction: column; gap: 3px; }
+.search-suggestions a, .search-suggestions p { padding: 10px 16px; font-size: 13px; }
+.search-suggestions a:hover, .search-suggestions a:focus-visible { background: var(--cream); }
+.search-suggestions a span { color: var(--muted); font-size: 11px; }
+
+.clothing-size legend { width: 100%; }
+.clothing-size-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.size-guide-link {
+  color: var(--forest);
+  background: none;
+  border: 0;
+  min-height: 32px;
+  padding: 4px 0;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.size-guide {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(540px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(13px, 4vw, 28px);
+  box-shadow: var(--shadow);
+}
+.size-guide::backdrop { background: rgb(17 32 24 / 55%); }
+.size-guide-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.size-guide-header h2 { font: 28px/1.1 var(--serif); color: var(--forest); }
+.size-guide-header button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+}
+.size-guide-header svg { width: 16px; height: 16px; }
+.size-guide p { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.size-guide .size-guide-model { color: var(--forest); font-weight: 600; }
+.size-guide table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 12px; text-align: center; }
+.size-guide th, .size-guide td { padding: 10px clamp(3px, 1.2vw, 12px); border-bottom: 1px solid var(--line); }
+.size-guide thead { background: var(--cream); color: var(--forest); }
+
+@media (max-width: 600px) {
+  .clothing-size-heading { flex-wrap: wrap; gap: 2px 12px; }
+  .size-guide-link { min-height: 44px; padding-inline: 8px; font-size: 13px; }
+  .size-guide {
+    inset: auto 0 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px 18px 0 0;
+    padding: 16px clamp(12px, 4vw, 24px) calc(22px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+  }
+  .size-guide-header button { width: 44px; height: 44px; }
+  .size-guide-header h2 { font-size: clamp(23px, 6vw, 28px); }
+  .size-guide p { font-size: 13px; }
+  .size-guide table { font-size: 13px; }
+  .size-guide th, .size-guide td { padding: 12px 4px; }
+  .size-guide tbody tr:nth-child(even) { background: var(--cream); }
+}
+
+.catalogue-controls #color-filter[hidden] { display: none; }
+@media (max-width: 600px) {
+  .catalogue-controls #color-filter { grid-column: 1 / -1; }
+}

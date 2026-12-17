@@ -7,10 +7,10 @@
   <meta name="description" content="Descubra a curadoria VERUS de perfumes árabes, perfumes de nicho, cuidados e moda. Sua essência. Seu estilo.">
   <title>VERUS — Sua essência. Seu estilo.</title>
   <link rel="icon" href="verus-assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=moda-fundo-uniforme">
+  <link rel="stylesheet" href="styles.css?v=cores-malha-peruana">
   <script src="products.js?v=precos-automaticos" defer></script>
   <script src="pricing.js?v=precos-automaticos" defer></script>
-  <script src="store.js?v=precos-automaticos" defer></script>
+  <script src="store.js?v=cores-malha-peruana" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -30,13 +30,21 @@
       <article class="editorial-card editorial-green"><span class="eyebrow">CURIOSIDADE OLFATIVA</span><h2>Um perfume.<br><em>Três momentos.</em></h2><div class="scent-steps"><p><b>01 / Topo</b>A primeira impressão.</p><p><b>02 / Coração</b>A personalidade da fragrância.</p><p><b>03 / Fundo</b>A assinatura que fica na pele.</p></div><a class="text-link" href="index.html?colecao=perfumes#loja">Encontre sua assinatura →</a></article>
     </section>
     <section class="section wrap catalogue" id="loja" aria-labelledby="catalogue-heading">
-      <div class="section-heading"><div><span class="eyebrow">A CURADORIA VERUS</span><h2 id="catalogue-heading">Explore sua <em>essência.</em></h2><p>Descubra os detalhes de cada escolha.</p></div><div class="catalogue-controls"><label>Categoria<select id="collection" aria-label="Filtrar categoria"></select></label><label>Ordenar<select id="sort" aria-label="Ordenar produtos"><option value="featured">Destaques</option><option value="low">Menor preço no Pix</option><option value="high">Maior preço no Pix</option><option value="az">Nome de A a Z</option></select></label></div></div>
+      <div class="section-heading"><div><span class="eyebrow">A CURADORIA VERUS</span><h2 id="catalogue-heading">Explore sua <em>essência.</em></h2><p>Descubra os detalhes de cada escolha.</p></div><div class="catalogue-controls"><label>Categoria<select id="collection" aria-label="Filtrar categoria"></select></label><label>Ordenar<select id="sort" aria-label="Ordenar produtos"><option value="featured">Destaques</option><option value="low">Menor preço no Pix</option><option value="high">Maior preço no Pix</option><option value="az">Nome de A a Z</option></select></label><label id="color-filter" hidden>Cor<select id="catalogue-color"><option value="">Todas as cores</option></select></label></div></div>
       <aside class="collection-description" id="collection-description" aria-label="Sobre a categoria" hidden></aside>
       <div class="catalogue-summary"><p id="results-summary" aria-live="polite"></p><button class="text-link" id="clear-filters" type="button" data-action="clear-filters" hidden>Limpar filtros ×</button></div>
       <div class="product-grid" id="product-grid"></div>
       <div class="load-more"><button class="button button-outline" type="button" data-action="load-more" id="load-more">Ver mais produtos <span aria-hidden="true">↓</span></button></div>
     </section>
-    <section class="kit-section" id="kits" aria-labelledby="kits-heading"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">KITS · COMBINAÇÕES VERUS</span><h2 id="kits-heading">Seu ritual.<br><em>Ainda mais seu.</em></h2><p>Combine perfume e hidratante. Consulte a disponibilidade e monte seu kit com a gente.</p></div><span class="kit-caption">Para presentear.<br>Ou se presentear.</span></div><div class="kit-grid" id="kit-grid"></div><p class="kit-disclaimer">Sugestões de combinação. Itens e condições do kit são confirmados no atendimento.</p></div></section>
+    <section class="kit-section" id="kits" aria-labelledby="kits-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><h2 id="kits-heading">Kits de <em>perfumaria</em></h2><p>Perfume e hidratante da mesma fragrância. Alguns kits incluem spray corporal.</p></div>
+          <a class="text-link" href="index.html?colecao=kits#loja">Filtrar kits no catálogo →</a>
+        </div>
+        <div class="product-grid" id="kit-grid"></div>
+      </div>
+    </section>
   </main>
   <div id="site-footer"></div>
   <div id="cart-root"></div>
