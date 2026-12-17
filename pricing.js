@@ -1,6 +1,6 @@
 'use strict';
 
-// O preço no cartão é a única referência para Pix e parcelamento.
+// O Pix segue o preço no cartão quando não há um preço específico.
 const VerusPricing = Object.freeze({
   pixDiscountPercent: 5,
   installments: 3,
@@ -17,7 +17,7 @@ const VerusPricing = Object.freeze({
     for (const product of products) {
       Object.defineProperty(product, 'pix', {
         enumerable: true,
-        get() { return VerusPricing.pix(this.card); }
+        get() { return this.pixPrice ?? VerusPricing.pix(this.card); }
       });
     }
   }

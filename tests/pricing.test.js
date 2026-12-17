@@ -43,12 +43,18 @@ test('sacola soma os valores arredondados por unidade', () => {
 test('catálogo usa somente cartão como preço atual cadastrado', () => {
   const productsSource = fs.readFileSync(path.join(root, 'products.js'), 'utf8');
   const products = vm.runInNewContext(productsSource + '; items;');
-  assert.equal(products.length,350);
+  assert.equal(products.length,355);
   for (const product of products) {
     assert.equal(Object.hasOwn(product,'pix'),false,product.id);
     assert.equal(Number.isFinite(product.card),true,product.id);
   }
   pricing.apply(products);
+  const regatas = products.filter(p => p.modelID === 'regata-canelada-01');
+  assert.equal(regatas.length, 4);
+  assert.ok(regatas.every(p => p.card === 60 && p.pix === 55));
+  const vinho = products.find(p => p.id === 'regata-oversized-lisa-01-vinho');
+  assert.equal(vinho.card, 80);
+  assert.equal(vinho.pix, 76);
   const magnata = products.find(p => p.id==='51');
   assert.equal(magnata.card,99);
   assert.equal(magnata.pix,94);

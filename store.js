@@ -79,6 +79,7 @@ const icons = {
 const fashionCollections = [
   ['oversized','Camisetas oversized'],
   ['regatas-oversized','Camisetas regatas oversized'],
+  ['regatas-caneladas','Regatas caneladas'],
   ['polos-trico','Camisetas polo tricô'],
   ['polos-trico-texturizado','Camisetas polo tricô texturizada'],
   ['plus-size','Plus size'],
@@ -117,6 +118,7 @@ function matchesCollection(p, collection) {
     case 'hidratantes': return p.kind === 'Hidratante';
     case 'moda': return p.kind === 'Roupa';
     case 'oversized': return cat === 'camisetas oversized' && !/\bregata\b/i.test(p.modelName || p.name);
+    case 'regatas-caneladas': return p.kind === 'Roupa' && cat === 'regatas caneladas';
     case 'regatas-oversized': return cat === 'camisetas oversized' && /\bregata\b/i.test(p.modelName || p.name);
     case 'polos-trico': return cat === 'polos' && normalize(p.typ) === 'trico';
     case 'polos-trico-texturizado': return cat === 'polos' && normalize(p.typ) === 'trico texturizado';
@@ -144,6 +146,7 @@ function photo(p, eager = false, viewIndex = 0) {
     }
     return `<span class="photo-window original-photo fashion-standalone-photo"><img src="${escapeHTML(view.src)}" width="${view.width}" height="${view.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" alt="${escapeHTML(p.name+' — '+view.label+(view.illustrative ? ' (imagem ilustrativa)' : view.referenceColor ? ' (referência em '+view.referenceColor+')' : ''))}"></span>`;
   }
+  if (p.kind === 'Roupa' && p.photoPlaceholder) return '<span class="photo-pending">VERUS<small>Foto em preparação</small></span>';
   if (p.photoPlaceholder) return '<span class="photo-pending">VERUS<small>Spray de ambiente</small><small>Foto em atualização</small></span>';
   if (p.photo) {
     const width = Number(p.photo.width);
@@ -157,8 +160,14 @@ function photo(p, eager = false, viewIndex = 0) {
 
 function price(p, detailed = false) {
   if (p.pix === null) return '<div class="price-block"><div class="price-main">Consulte o valor</div></div>';
+  const pixSavings = p.pixPrice == null
+    ? `${savingsPercent()}% de desconto`
+    : `${money(p.card - p.pix)} de desconto`;
+  const pixTitle = p.pixPrice == null
+    ? `${savingsPercent()}% de desconto, com o valor final arredondado para reais inteiros`
+    : pixSavings;
   const kitSavings = p.kind === 'Kit' ? `<div class="kit-savings">Separados no cartão: ${money(p.separateCard)}<strong>Economize ${money(p.separateCard - p.card)} no kit</strong></div>` : '';
-  return `<div class="price-block">${kitSavings}${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer" title="${VerusPricing.pixDiscountPercent}% de desconto, com o valor final arredondado para reais inteiros"><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span><small>com <strong>${savingsPercent(p)}% de desconto</strong>${detailed ? ' em relação ao cartão' : ''}</small></div></div>`;
+  return `<div class="price-block">${kitSavings}${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer" title="${pixTitle}"><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span><small>com <strong>${pixSavings}</strong>${detailed ? ' em relação ao cartão' : ''}</small></div></div>`;
 }
 
 function productCard(p, promotion = false) {
@@ -212,7 +221,7 @@ function colorProductURL(id) {
   return productURL(id) + (line ? `&editar=${encodeURIComponent(cartLineKey(line))}` : '');
 }
 function clothingMessage(p, size, qty = 1) {
-  return `Olá, VERUS! Gostaria de consultar ${p.modelName || p.name}.\nCor: ${p.color}\nTamanho: ${size}\nQuantidade: ${qty}\nPodem confirmar disponibilidade e frete?`;
+  return `Olá, VERUS! Gostaria de consultar ${p.modelName || p.name}.\nCor: ${p.color}\nTamanho: ${size}\nQuantidade: ${qty}\nPodem confirmar ${p.pix === null ? 'o valor, a disponibilidade e o frete' : 'disponibilidade e frete'}?`;
 }
 
 let cart = [];
@@ -220,7 +229,7 @@ try {
   const stored = JSON.parse(localStorage.getItem('verusCart') || '[]');
   if (Array.isArray(stored)) stored.forEach(line => {
     const p = productByID(line?.id);
-    if (!p || !Number.isSafeInteger(line.qty) || line.qty <= 0) return;
+    if (!p || p.pix === null || !Number.isSafeInteger(line.qty) || line.qty <= 0) return;
     const size = p.kind === 'Roupa' && availableSizes(p).includes(line.size) ? line.size : '';
     const normalized = {id:p.id, qty:line.qty, size};
     const existing = cart.find(other => cartLineKey(other) === cartLineKey(normalized));
@@ -266,7 +275,7 @@ function showToast(message) {
 
 function addToCart(id, quantity = 1, size = '') {
   const p = productByID(id);
-  if (!p) return;
+  if (!p || p.pix === null) return;
   if (p.kind === 'Roupa' && !availableSizes(p).includes(size)) {
     if (currentProduct?.id === p.id) { showToast('Escolha um tamanho disponível.');$('.clothing-size button')?.focus(); }
     else location.href = productURL(p.id);
@@ -539,8 +548,8 @@ function renderCatalogue() {
   $('#catalogue-color').value = activeColor;
   const inCollection = items.filter(p => matchesCollection(p,activeCollection) && (!activeColor || p.color === activeColor));
   const selected = query ? searchCatalogue(inCollection, query) : inCollection;
-  if (activeSort === 'low') selected.sort((a,b) => a.pix - b.pix);
-  if (activeSort === 'high') selected.sort((a,b) => b.pix - a.pix);
+  if (activeSort === 'low') selected.sort((a,b) => (a.pix ?? Infinity) - (b.pix ?? Infinity));
+  if (activeSort === 'high') selected.sort((a,b) => (b.pix ?? -Infinity) - (a.pix ?? -Infinity));
   if (activeSort === 'az') selected.sort((a,b) => a.name.localeCompare(b.name,'pt-BR'));
   const visible = selected.slice(0,visibleLimit);
   $('#product-grid').innerHTML = visible.map(p => productCard(p,activeCollection === 'promocoes')).join('') || '<div class="empty-state"><h3>Ainda não encontramos sua escolha.</h3><p>Tente outro nome, marca ou categoria.</p><button class="button button-outline" type="button" data-action="clear-filters">Ver toda a curadoria</button></div>';
@@ -600,7 +609,11 @@ let selectedGalleryView = 0;
 let sizeHintTimer;
 
 function galleryPhotoNote(p, index) {
-  if (p.gallery[index]?.illustrative) return 'Verso ilustrativo criado a partir da foto da frente.';
+  if (p.gallery[index]?.illustrative) {
+    return p.gallery[index].label === 'Verso'
+      ? 'Verso ilustrativo criado a partir da foto da frente.'
+      : 'Imagem ilustrativa baseada na foto da peça.';
+  }
   const referenceColor = p.gallery[index]?.referenceColor;
   return referenceColor ? `Foto do verso em ${referenceColor}, como referência do modelo.` : p.photoReference ? 'Fotos de referência do modelo; a cor da foto pode diferir da selecionada.' : '';
 }
@@ -677,7 +690,8 @@ function updateClothingSelection(size) {
   if (!currentProduct || !availableSizes(currentProduct).includes(size)) return;
   selectedClothingSize = size;hideSizeHints();
   $$('.size-button').forEach(button => button.setAttribute('aria-checked',String(button.dataset.size===size)));
-  $('[data-action="add-product"]').disabled = false;
+  const addButton = $('[data-action="add-product"]');
+  if (addButton) addButton.disabled = false;
   $('[data-action="fashion-whatsapp"]').disabled = false;
   $('#selected-size-note').textContent = `Selecionado: ${currentProduct.color} · tamanho ${size}.`;
   $('.product-help').href = whatsappURL(clothingMessage(currentProduct,size,productQuantity));
@@ -732,7 +746,7 @@ function renderProduct() {
     <ul class="kit-contents">${p.components.map(component => `<li><a href="${productURL(component.id)}">${escapeHTML(kitComponentLabel(component, p.components[0]))}</a></li>`).join('')}</ul>
     ${p.components.length > 2 ? '<p class="purchase-note">Confirme a fragrância do spray corporal no atendimento.</p>' : ''}
   </section>` : p.kind === 'Perfume' ? `<section class="fragrance-story" aria-labelledby="notes-heading"><div class="section-heading"><div><span class="eyebrow">CONHEÇA A FRAGRÂNCIA</span><h2 id="notes-heading">Uma história em <em>três notas.</em></h2><p>Cada etapa revela um pouco mais da sua assinatura.</p></div></div><div class="notes-grid">${[['top','Topo','A primeira impressão'],['heart','Coração','A personalidade'],['base','Fundo','O que permanece']].map(([key,title,subtitle],i) => `<article class="note-card"><span class="note-number" aria-hidden="true">0${i + 1}</span><span class="eyebrow">${subtitle}</span><h3>Notas de ${title.toLowerCase()}</h3><p>${escapeHTML(p.notes[key])}</p></article>`).join('')}</div><section class="occasion" aria-labelledby="occasion-heading"><div><span class="eyebrow">O MOMENTO CERTO É O SEU</span><h2 id="occasion-heading">Quando <em>usar.</em></h2></div><p>${escapeHTML(p.occasion)}</p></section></section>` : `<section class="fragrance-story" aria-labelledby="description-heading"><div class="section-heading"><div><span class="eyebrow">OS DETALHES FAZEM A DIFERENÇA</span><h2 id="description-heading">Feito para o seu <em>ritual.</em></h2></div></div><div class="product-description">${p.kind === 'Roupa' ? `<h3>Tecido e acabamento</h3><p>${escapeHTML(p.typ)}</p><p>Cor: ${escapeHTML(p.color)}</p><p class="purchase-note">Confirme a disponibilidade da cor e do tamanho desejados no atendimento.</p>` : `<h3>${escapeHTML(p.kind === 'Hidratante' ? 'Cuidado que acompanha sua essência' : 'Mais formas de perfumar')}</h3><p>${escapeHTML(p.description || 'Consulte as opções disponíveis com a VERUS.')}</p>${p.usage ? `<p class="variants-copy"><b>Uso:</b> ${escapeHTML(p.usage)}</p><p><b>Volume:</b> ${escapeHTML(p.size)}</p><p>${escapeHTML(p.fragranceOptions)}</p>` : ''}${p.profile ? `<p class="variants-copy"><b>Perfil:</b> ${escapeHTML(p.profile)}</p>` : ''}`}</div></section>`;
-  $('#conteudo').innerHTML = `<div class="wrap"><nav class="breadcrumbs" aria-label="Caminho da página"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="${collectionURL(p.kind === 'Kit' ? 'kits' : p.kind === 'Perfume' ? 'perfumes' : p.kind === 'Roupa' ? 'moda' : p.kind === 'Hidratante' ? 'hidratantes' : p.kind === 'Spray ambiente' ? 'aerossois-ambientes' : 'spray-corporal')}">${category}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(p.name)}</span></nav><section class="product-layout" aria-labelledby="product-title"><div class="product-gallery${p.kind==='Roupa'?' fashion-product-gallery':''}">${p.kind==='Roupa'?galleryControls(p):photo(p,true)+'<span class="gallery-caption">SUA ESSÊNCIA. SEU ESTILO.</span>'}</div><div class="product-info"><span class="eyebrow">${escapeHTML(p.brand === '-' ? 'VERUS' : p.brand)}</span><h1 id="product-title">${escapeHTML(p.name)}</h1><div class="product-chips"><span class="chip">${escapeHTML(type)}</span>${p.kind === 'Perfume' ? `<span class="chip">${p.gender === 'unissex' ? 'Unissex' : p.gender === 'feminino' ? 'Feminino' : 'Masculino'}</span>` : ''}${p.profile && p.kind === 'Perfume' ? `<span class="chip">${escapeHTML(p.profile)}</span>` : ''}</div><p class="product-intro">${escapeHTML(productInfo)}</p>${sameProduct.length > 1 ? `<div class="size-options"><span>Volume</span>${sameProduct.map(other => `<a href="${productURL(other.id)}" ${other.id === p.id ? 'aria-current="page"' : ''}>${escapeHTML(other.size)}</a>`).join('')}</div>` : ''}${p.kind==='Roupa'?clothingOptions(p):''}<div class="product-buy-box">${price(p,true)}<div class="product-purchase-actions"><div class="quantity"><button type="button" data-action="quantity-minus" aria-label="Diminuir quantidade">−</button><output id="product-quantity" aria-label="Quantidade" aria-live="polite">${productQuantity}</output><button type="button" data-action="quantity-plus" aria-label="Aumentar quantidade">+</button></div><button class="button" type="button" data-action="add-product" data-id="${p.id}" ${p.kind==='Roupa'&&!selectedClothingSize?'disabled':''}>${icons.bag} Adicionar à sacola</button></div>${p.kind==='Roupa'?`<button class="button button-outline fashion-whatsapp" type="button" data-action="fashion-whatsapp" ${!selectedClothingSize?'disabled':''}>${icons.chat} Consultar no WhatsApp</button><p class="selected-size-note" id="selected-size-note" aria-live="polite">${selectedClothingSize?`Selecionado: ${escapeHTML(p.color)} · tamanho ${escapeHTML(selectedClothingSize)}.`:'Selecione um tamanho para continuar.'}</p>`:''}<p class="purchase-note">Pix à vista ou até 3x sem juros no cartão. Acima de 3x, parcelamento sujeito a juros. Disponibilidade e frete confirmados no atendimento.</p></div><a class="product-help" href="${whatsappURL(`Olá, VERUS! Quero saber mais sobre ${p.name} ${p.size !== '-' ? '(' + p.size + ')' : ''}.`)}" target="_blank" rel="noopener">${icons.chat} Quer uma ajuda para escolher? Fale com a gente →</a></div></section>${notes}<section class="related-section" aria-labelledby="related-heading"><div class="section-heading"><div><span class="eyebrow">CONTINUE DESCOBRINDO</span><h2 id="related-heading">Outras boas <em>escolhas.</em></h2></div><a class="text-link" href="index.html#loja">Explorar a curadoria →</a></div><div class="product-grid">${related.map(other => productCard(other)).join('')}</div></section></div>`;
+  $('#conteudo').innerHTML = `<div class="wrap"><nav class="breadcrumbs" aria-label="Caminho da página"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="${collectionURL(p.kind === 'Kit' ? 'kits' : p.kind === 'Perfume' ? 'perfumes' : p.kind === 'Roupa' ? 'moda' : p.kind === 'Hidratante' ? 'hidratantes' : p.kind === 'Spray ambiente' ? 'aerossois-ambientes' : 'spray-corporal')}">${category}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(p.name)}</span></nav><section class="product-layout" aria-labelledby="product-title"><div class="product-gallery${p.kind==='Roupa'?' fashion-product-gallery':''}">${p.kind==='Roupa'&&p.gallery?.length?galleryControls(p):photo(p,true)+'<span class="gallery-caption">SUA ESSÊNCIA. SEU ESTILO.</span>'}</div><div class="product-info"><span class="eyebrow">${escapeHTML(p.brand === '-' ? 'VERUS' : p.brand)}</span><h1 id="product-title">${escapeHTML(p.name)}</h1><div class="product-chips"><span class="chip">${escapeHTML(type)}</span>${p.kind === 'Perfume' ? `<span class="chip">${p.gender === 'unissex' ? 'Unissex' : p.gender === 'feminino' ? 'Feminino' : 'Masculino'}</span>` : ''}${p.profile && p.kind === 'Perfume' ? `<span class="chip">${escapeHTML(p.profile)}</span>` : ''}</div><p class="product-intro">${escapeHTML(productInfo)}</p>${sameProduct.length > 1 ? `<div class="size-options"><span>Volume</span>${sameProduct.map(other => `<a href="${productURL(other.id)}" ${other.id === p.id ? 'aria-current="page"' : ''}>${escapeHTML(other.size)}</a>`).join('')}</div>` : ''}${p.kind==='Roupa'?clothingOptions(p):''}<div class="product-buy-box">${price(p,true)}<div class="product-purchase-actions"><div class="quantity"><button type="button" data-action="quantity-minus" aria-label="Diminuir quantidade">−</button><output id="product-quantity" aria-label="Quantidade" aria-live="polite">${productQuantity}</output><button type="button" data-action="quantity-plus" aria-label="Aumentar quantidade">+</button></div>${p.pix === null ? '' : `<button class="button" type="button" data-action="add-product" data-id="${p.id}" ${p.kind==='Roupa'&&!selectedClothingSize?'disabled':''}>${icons.bag} Adicionar à sacola</button>`}</div>${p.kind==='Roupa'?`<button class="button button-outline fashion-whatsapp" type="button" data-action="fashion-whatsapp" ${!selectedClothingSize?'disabled':''}>${icons.chat} Consultar no WhatsApp</button><p class="selected-size-note" id="selected-size-note" aria-live="polite">${selectedClothingSize?`Selecionado: ${escapeHTML(p.color)} · tamanho ${escapeHTML(selectedClothingSize)}.`:'Selecione um tamanho para continuar.'}</p>`:''}<p class="purchase-note">${p.pix === null ? 'O valor, a disponibilidade e o frete são confirmados pelo WhatsApp.' : 'Pix à vista ou até 3x sem juros no cartão. Acima de 3x, parcelamento sujeito a juros. Disponibilidade e frete confirmados no atendimento.'}</p></div><a class="product-help" href="${whatsappURL(`Olá, VERUS! Quero saber mais sobre ${p.name} ${p.size !== '-' ? '(' + p.size + ')' : ''}.`)}" target="_blank" rel="noopener">${icons.chat} Quer uma ajuda para escolher? Fale com a gente →</a></div></section>${notes}<section class="related-section" aria-labelledby="related-heading"><div class="section-heading"><div><span class="eyebrow">CONTINUE DESCOBRINDO</span><h2 id="related-heading">Outras boas <em>escolhas.</em></h2></div><a class="text-link" href="index.html#loja">Explorar a curadoria →</a></div><div class="product-grid">${related.map(other => productCard(other)).join('')}</div></section></div>`;
 }
 
 function resetFilters() {

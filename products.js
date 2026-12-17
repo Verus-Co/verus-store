@@ -14593,5 +14593,154 @@ const items = [
         ]
       }
     ]
+  },
+  {
+    "id": "regata-canelada-01-preta",
+    "name": "Regata Canelada · Preta",
+    "brand": "VERUS",
+    "kind": "Roupa",
+    "typ": "Malha canelada",
+    "size": "-",
+    "card": 60,
+    "pixPrice": 55,
+    "category": "Regatas caneladas",
+    "sizes": "GG",
+    "modelID": "regata-canelada-01",
+    "modelName": "Regata Canelada",
+    "color": "Preta",
+    "sizeScale": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "gallery": [
+      {
+        "label": "Frente",
+        "src": "verus-assets/moda-fotos-limpas/regata-canelada-preta-frente.webp",
+        "width": 627,
+        "height": 627,
+        "illustrative": true
+      }
+    ]
+  },
+  {
+    "id": "regata-canelada-01-off-white",
+    "name": "Regata Canelada · Off white",
+    "brand": "VERUS",
+    "kind": "Roupa",
+    "typ": "Malha canelada",
+    "size": "-",
+    "card": 60,
+    "pixPrice": 55,
+    "category": "Regatas caneladas",
+    "sizes": "M, GG",
+    "modelID": "regata-canelada-01",
+    "modelName": "Regata Canelada",
+    "color": "Off white",
+    "sizeScale": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "gallery": [
+      {
+        "label": "Frente",
+        "src": "verus-assets/moda-fotos-limpas/regata-canelada-off-white-frente.webp",
+        "width": 627,
+        "height": 627,
+        "illustrative": true
+      }
+    ]
+  },
+  {
+    "id": "regata-canelada-01-cinza-claro",
+    "name": "Regata Canelada · Cinza claro",
+    "brand": "VERUS",
+    "kind": "Roupa",
+    "typ": "Malha canelada",
+    "size": "-",
+    "card": 60,
+    "pixPrice": 55,
+    "category": "Regatas caneladas",
+    "sizes": "M, G, GG",
+    "modelID": "regata-canelada-01",
+    "modelName": "Regata Canelada",
+    "color": "Cinza claro",
+    "sizeScale": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "gallery": [
+      {
+        "label": "Frente",
+        "src": "verus-assets/moda-fotos-limpas/regata-canelada-cinza-claro-frente.webp",
+        "width": 627,
+        "height": 627,
+        "illustrative": true
+      }
+    ]
+  },
+  {
+    "id": "regata-canelada-01-chumbo",
+    "name": "Regata Canelada · Chumbo",
+    "brand": "VERUS",
+    "kind": "Roupa",
+    "typ": "Malha canelada",
+    "size": "-",
+    "card": 60,
+    "pixPrice": 55,
+    "category": "Regatas caneladas",
+    "sizes": "M, G, GG",
+    "modelID": "regata-canelada-01",
+    "modelName": "Regata Canelada",
+    "color": "Chumbo",
+    "sizeScale": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "gallery": [
+      {
+        "label": "Frente",
+        "src": "verus-assets/moda-fotos-limpas/regata-canelada-chumbo-frente.webp",
+        "width": 627,
+        "height": 627,
+        "illustrative": true
+      }
+    ]
+  },
+  {
+    "id": "regata-oversized-lisa-01-vinho",
+    "name": "Regata Oversized Lisa · Vinho",
+    "brand": "VERUS",
+    "kind": "Roupa",
+    "typ": "Modelagem oversized",
+    "size": "-",
+    "card": 80,
+    "category": "Camisetas oversized",
+    "sizes": "GG",
+    "modelID": "regata-oversized-lisa-01",
+    "modelName": "Regata Oversized Lisa",
+    "color": "Vinho",
+    "sizeScale": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "gallery": [
+      {
+        "label": "Frente",
+        "src": "verus-assets/moda-fotos-limpas/regata-oversized-vinho-acabamento.webp",
+        "width": 1254,
+        "height": 1254,
+        "illustrative": true
+      }
+    ]
   }
 ];
