@@ -61,7 +61,7 @@ test('catálogo usa somente cartão como preço atual cadastrado', () => {
   assert.equal(magnata.previousCard,180);
   for (const id of ['53','54']) {
     const product = products.find(p => p.id===id);
-    assert.equal(product.card,159);
-    assert.equal(product.pix,151);
+    assert.equal(product.card,165);
+    assert.equal(product.pix,157);
   }
 });

@@ -192,7 +192,7 @@ function price(p, detailed = false) {
   const pixTitle = p.pixPrice == null
     ? `${savingsPercent()}% de desconto, com o valor final arredondado para reais inteiros`
     : pixSavings;
-  return `<div class="price-block">${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer" title="${pixTitle}"><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span><small>com <strong>${pixSavings}</strong>${detailed ? ' em relação ao cartão' : ''}</small></div></div>`;
+  return `<div class="price-block">${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer"${p.kind === 'Kit' ? '' : ` title="${pixTitle}"`}><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span>${p.kind === 'Kit' ? '' : `<small>com <strong>${pixSavings}</strong>${detailed ? ' em relação ao cartão' : ''}</small>`}</div></div>`;
 }
 
 function productCard(p, promotion = false) {
