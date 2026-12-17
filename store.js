@@ -24,8 +24,8 @@ function kitComponentLabel(component, perfume) {
   return `${component.kind} ${name} (${component.size})`;
 }
 
-// Reative quando as fotos individuais dos sprays corporais estiverem prontas.
-const showBodySprays = false;
+// Reative quando as fotos individuais dos sprays estiverem prontas.
+const showSprays = false;
 // Reative quando as fotos e variações de moda estiverem revisadas.
 const showFashion = false;
 
@@ -50,7 +50,7 @@ const kits = [
   [20, '68', '121'],
   [23, '69', '122'],
   [24, '92', '124']
-].filter(([, ...ids]) => showBodySprays || ids.every(id => productByID(id).kind !== 'Spray corporal'))
+].filter(([, ...ids]) => showSprays || ids.every(id => !productByID(id).kind.startsWith('Spray ')))
   .map(([discount, ...ids]) => {
   const components = ids.map(productByID);
   const perfume = components[0];
@@ -74,7 +74,7 @@ const kits = [
 });
 for (let i = items.length - 1; i >= 0; i--) {
   const {kind} = items[i];
-  if ((!showBodySprays && kind === 'Spray corporal') || (!showFashion && kind === 'Roupa')) {
+  if ((!showSprays && kind.startsWith('Spray ')) || (!showFashion && kind === 'Roupa')) {
     items.splice(i, 1);
   }
 }
@@ -105,7 +105,7 @@ const collections = [
   ['todos','Todas as categorias'], ['kits','Kits'], ['promocoes','Perfumes em promoção'], ['perfumes','Todos os perfumes'], ['arabes','Perfumes árabes'],
   ['masculinos','Perfumes masculinos'], ['masculinos-arabes','Masculinos · árabes'], ['masculinos-nicho','Masculinos · perfumes de nicho'],
   ['femininos','Perfumes femininos'], ['femininos-arabes','Femininos · árabes'], ['femininos-nicho','Femininos · perfumes de nicho'],
-  ['unissex','Perfumes unissex'], ['aerossois-ambientes','Aerossóis ambientes'], ...(showBodySprays ? [['spray-corporal','Spray corporal']] : []),
+  ['unissex','Perfumes unissex'], ...(showSprays ? [['aerossois-ambientes','Aerossóis ambientes'], ['spray-corporal','Spray corporal']] : []),
   ['hidratantes','Hidratantes corporais'],
   ...(showFashion ? [['moda','Toda a moda'], ...fashionCollections, ['polos','Todas as polos']] : [])
 ];
@@ -210,7 +210,7 @@ function productCard(p, promotion = false) {
 
 function renderHeader() {
   const group = (gender, label) => `<div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="${gender}-menu">${label} ${icons.chevron}</button><div class="submenu" id="${gender}-menu" hidden><a href="${collectionURL(gender)}">Ver todos <small>Explore a seleção</small></a><a href="${collectionURL(gender + '-arabes')}">Perfumes árabes <span aria-hidden="true">→</span></a><a href="${collectionURL(gender + '-nicho')}">Perfumes de nicho <span aria-hidden="true">→</span></a></div></div>`;
-  $('#site-header').innerHTML = `<div class="announcement"><span>SUA ESSÊNCIA. SEU ESTILO.</span><span>ATÉ 3X SEM JUROS NO CARTÃO</span></div><header class="header-shell"><div class="header-main wrap"><a class="brand" href="index.html" aria-label="VERUS — início"><img src="verus-assets/logo.webp" alt="" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="brand-tagline">SUA ESSÊNCIA. SEU ESTILO.</span></span></a><form class="search-form" action="index.html#loja" method="get" role="search"><input id="search" name="busca" type="search" autocomplete="off" placeholder="Qual será sua próxima escolha?" aria-label="Buscar produtos"><button type="submit" aria-label="Buscar">${icons.search}</button><div class="search-suggestions" id="search-suggestions" hidden></div></form><div class="header-actions"><a class="service-link" href="${whatsappURL('Olá, VERUS! Gostaria de uma ajuda para escolher.')}" target="_blank" rel="noopener">${icons.chat}<span>PODEMOS AJUDAR?<strong>Fale com a VERUS</strong></span></a><a class="bag-button" href="carrinho.html" aria-label="Ir para o carrinho">${icons.bag}<span class="bag-label">Sacola</span><span class="bag-count" id="bag-count">0</span></a><button type="button" class="mobile-menu-toggle" data-action="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">${icons.menu}</button></div></div><nav class="primary-navigation" id="primary-navigation" aria-label="Categorias"><div class="nav-inner wrap"><a class="nav-link nav-promo" href="index.html#promocoes">PROMOÇÕES</a>${group('masculinos','MASCULINOS')}${group('femininos','FEMININOS')}<a class="nav-link" href="${collectionURL('aerossois-ambientes')}">AEROSSÓIS AMBIENTES</a>${showBodySprays ? `<a class="nav-link" href="${collectionURL('spray-corporal')}">SPRAY CORPORAL</a>` : ''}<a class="nav-link" href="${collectionURL('hidratantes')}">HIDRATANTES</a>${showFashion ? `<div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="moda-menu">MODA ${icons.chevron}</button><div class="submenu" id="moda-menu" hidden><a href="${collectionURL('moda')}">Ver todos <small>Explore a seleção</small></a>${fashionCollections.map(([value,label]) => `<a href="${collectionURL(value)}">${label} <span aria-hidden="true">→</span></a>`).join('')}</div></div>` : ''}<a class="nav-link" href="index.html#kits">KITS</a></div></nav></header>`;
+  $('#site-header').innerHTML = `<div class="announcement"><span>SUA ESSÊNCIA. SEU ESTILO.</span><span>ATÉ 3X SEM JUROS NO CARTÃO</span></div><header class="header-shell"><div class="header-main wrap"><a class="brand" href="index.html" aria-label="VERUS — início"><img src="verus-assets/logo.webp" alt="" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="brand-tagline">SUA ESSÊNCIA. SEU ESTILO.</span></span></a><form class="search-form" action="index.html#loja" method="get" role="search"><input id="search" name="busca" type="search" autocomplete="off" placeholder="Qual será sua próxima escolha?" aria-label="Buscar produtos"><button type="submit" aria-label="Buscar">${icons.search}</button><div class="search-suggestions" id="search-suggestions" hidden></div></form><div class="header-actions"><a class="service-link" href="${whatsappURL('Olá, VERUS! Gostaria de uma ajuda para escolher.')}" target="_blank" rel="noopener">${icons.chat}<span>PODEMOS AJUDAR?<strong>Fale com a VERUS</strong></span></a><a class="bag-button" href="carrinho.html" aria-label="Ir para o carrinho">${icons.bag}<span class="bag-label">Sacola</span><span class="bag-count" id="bag-count">0</span></a><button type="button" class="mobile-menu-toggle" data-action="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">${icons.menu}</button></div></div><nav class="primary-navigation" id="primary-navigation" aria-label="Categorias"><div class="nav-inner wrap"><a class="nav-link nav-promo" href="index.html#promocoes">PROMOÇÕES</a>${group('masculinos','MASCULINOS')}${group('femininos','FEMININOS')}${showSprays ? `<a class="nav-link" href="${collectionURL('aerossois-ambientes')}">AEROSSÓIS AMBIENTES</a><a class="nav-link" href="${collectionURL('spray-corporal')}">SPRAY CORPORAL</a>` : ''}<a class="nav-link" href="${collectionURL('hidratantes')}">HIDRATANTES</a>${showFashion ? `<div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="moda-menu">MODA ${icons.chevron}</button><div class="submenu" id="moda-menu" hidden><a href="${collectionURL('moda')}">Ver todos <small>Explore a seleção</small></a>${fashionCollections.map(([value,label]) => `<a href="${collectionURL(value)}">${label} <span aria-hidden="true">→</span></a>`).join('')}</div></div>` : ''}<a class="nav-link" href="index.html#kits">KITS</a></div></nav></header>`;
   $$('.nav-group').forEach(group => {
     group.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse' && window.matchMedia('(min-width: 1001px)').matches) setMenu($('.nav-toggle', group), true);
