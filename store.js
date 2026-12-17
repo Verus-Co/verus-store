@@ -24,6 +24,11 @@ function kitComponentLabel(component, perfume) {
   return `${component.kind} ${name} (${component.size})`;
 }
 
+// Reative quando as fotos individuais dos sprays corporais estiverem prontas.
+const showBodySprays = false;
+// Reative quando as fotos e variações de moda estiverem revisadas.
+const showFashion = false;
+
 // Desconto fixo no cartão por kit. Os componentes mantêm seus preços individuais.
 const kits = [
   [20, '13', '103'],
@@ -45,13 +50,17 @@ const kits = [
   [20, '68', '121'],
   [23, '69', '122'],
   [24, '92', '124']
-].map(([discount, ...ids]) => {
+].filter(([, ...ids]) => showBodySprays || ids.every(id => productByID(id).kind !== 'Spray corporal'))
+  .map(([discount, ...ids]) => {
   const components = ids.map(productByID);
   const perfume = components[0];
   const description = components.map(component => kitComponentLabel(component, perfume)).join(' + ');
+  const volumes = components.slice(0, 2)
+    .map(component => component.size.replace(/\s*ml$/i, ' ml'))
+    .join(' + ');
   return {
     id: `kit-${ids.join('-')}`,
-    name: `Kit ${perfume.name} · ${perfume.size}${components.length > 2 ? ' · Com spray' : ''}`,
+    name: `Kit ${perfume.name} · ${volumes}${components.length > 2 ? ' · Com spray' : ''}`,
     brand: perfume.brand,
     kind: 'Kit',
     category: 'Kits',
@@ -63,6 +72,12 @@ const kits = [
     get card() { return Math.round((this.separateCard - discount) * 100) / 100; }
   };
 });
+for (let i = items.length - 1; i >= 0; i--) {
+  const {kind} = items[i];
+  if ((!showBodySprays && kind === 'Spray corporal') || (!showFashion && kind === 'Roupa')) {
+    items.splice(i, 1);
+  }
+}
 items.push(...kits);
 VerusPricing.apply(items);
 
@@ -90,8 +105,9 @@ const collections = [
   ['todos','Todas as categorias'], ['kits','Kits'], ['promocoes','Perfumes em promoção'], ['perfumes','Todos os perfumes'], ['arabes','Perfumes árabes'],
   ['masculinos','Perfumes masculinos'], ['masculinos-arabes','Masculinos · árabes'], ['masculinos-nicho','Masculinos · perfumes de nicho'],
   ['femininos','Perfumes femininos'], ['femininos-arabes','Femininos · árabes'], ['femininos-nicho','Femininos · perfumes de nicho'],
-  ['unissex','Perfumes unissex'], ['aerossois-ambientes','Aerossóis ambientes'], ['spray-corporal','Spray corporal'],
-  ['hidratantes','Hidratantes corporais'], ['moda','Toda a moda'], ...fashionCollections, ['polos','Todas as polos']
+  ['unissex','Perfumes unissex'], ['aerossois-ambientes','Aerossóis ambientes'], ...(showBodySprays ? [['spray-corporal','Spray corporal']] : []),
+  ['hidratantes','Hidratantes corporais'],
+  ...(showFashion ? [['moda','Toda a moda'], ...fashionCollections, ['polos','Todas as polos']] : [])
 ];
 
 function matchesCollection(p, collection) {
@@ -131,18 +147,21 @@ function matchesCollection(p, collection) {
 }
 
 function clothingPhotoPending(p) {
-  return `<span class="photo-pending">VERUS<small>Foto de ${escapeHTML(p.color)} em breve</small></span>`;
+  return `<span class="photo-pending fashion-photo-pending">VERUS<small>Foto de ${escapeHTML(p.color)} em breve</small></span>`;
 }
 
 function photo(p, eager = false, viewIndex = 0) {
   if (p.kind === 'Kit') {
-    return `<span class="kit-product-images">${p.components.map(component => photo(component, eager)).join('')}</span>`;
+    const [perfume, lotion] = p.components;
+    const image = eager ? 'detalhe' : 'card';
+    const packaging = eager ? ' com as respectivas caixas' : '';
+    return `<img class="kit-composite" src="verus-assets/kits/${perfume.id}-${lotion.id}-${image}.webp" width="${eager ? 1200 : 720}" height="${eager ? 800 : 720}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" alt="${escapeHTML(perfume.name + ' e hidratante ' + lotion.name + packaging)}">`;
   }
   if (p.kind === 'Roupa' && p.photoReference) return clothingPhotoPending(p);
   if (p.kind === 'Roupa' && p.gallery?.length) {
     const view = p.gallery[viewIndex] || p.gallery[0];
     if (view.referenceColor) return clothingPhotoPending(p);
-    if (view.crop) {
+    if (view.crop && !view.beigePhoto) {
       // Exclui a moldura dourada e os cantos do catálogo no enquadramento.
       const [cropX,cropY,cropWidth,cropHeight] = view.crop;
       const inset = view.cleanCrop ? 0 : Math.ceil(Math.min(cropWidth,cropHeight) * .02);
@@ -150,7 +169,8 @@ function photo(p, eager = false, viewIndex = 0) {
       const ratio = width / height;
       return `<span class="photo-window fashion-gallery-photo"><span class="fashion-crop-frame${view.cleanCrop ? '' : ' fashion-crop-from-catalog'}" style="width:${Math.min(1,ratio)*100}%;height:${Math.min(1,1/ratio)*100}%;"><span class="fashion-crop-image" style="--crop-width:${view.sourceWidth / width * 100}%;--crop-height:${view.sourceHeight / height * 100}%;--crop-left:${-x / width * 100}%;--crop-top:${-y / height * 100}%"><img src="${escapeHTML(view.src)}" width="${view.sourceWidth}" height="${view.sourceHeight}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" alt="${escapeHTML(p.name+' — '+view.label+(view.illustrative ? ' (imagem ilustrativa)' : view.referenceColor ? ' (referência em '+view.referenceColor+')' : ''))}"></span></span></span>`;
     }
-    return `<span class="photo-window original-photo fashion-standalone-photo"><img src="${escapeHTML(view.src)}" width="${view.width}" height="${view.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" alt="${escapeHTML(p.name+' — '+view.label+(view.illustrative ? ' (imagem ilustrativa)' : view.referenceColor ? ' (referência em '+view.referenceColor+')' : ''))}"></span>`;
+    const image = view.beigePhoto || view;
+    return `<span class="photo-window original-photo fashion-standalone-photo"><img src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" alt="${escapeHTML(p.name+' — '+view.label+(view.illustrative ? ' (imagem ilustrativa)' : ''))}"></span>`;
   }
   if (p.kind === 'Roupa' && p.photoPlaceholder) return '<span class="photo-pending">VERUS<small>Foto em preparação</small></span>';
   if (p.photoPlaceholder) return '<span class="photo-pending">VERUS<small>Spray de ambiente</small><small>Foto em atualização</small></span>';
@@ -172,8 +192,7 @@ function price(p, detailed = false) {
   const pixTitle = p.pixPrice == null
     ? `${savingsPercent()}% de desconto, com o valor final arredondado para reais inteiros`
     : pixSavings;
-  const kitSavings = p.kind === 'Kit' ? `<div class="kit-savings">Separados no cartão: ${money(p.separateCard)}<strong>Economize ${money(p.separateCard - p.card)} no kit</strong></div>` : '';
-  return `<div class="price-block">${kitSavings}${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer" title="${pixTitle}"><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span><small>com <strong>${pixSavings}</strong>${detailed ? ' em relação ao cartão' : ''}</small></div></div>`;
+  return `<div class="price-block">${hasPromotion(p) ? `<div class="price-before">De <del aria-label="Preço anterior no cartão">${money(p.previousCard)}</del> <span>por</span></div>` : ''}<div class="price-main">${money(p.card)}<small>no cartão</small></div><div class="price-installment">até <b>${VerusPricing.installments}x de ${money(VerusPricing.installment(p.card))}</b> sem juros</div><div class="pix-offer" title="${pixTitle}"><span><span class="pix-symbol" aria-hidden="true">◆</span><b>${money(p.pix)}</b> no Pix</span><small>com <strong>${pixSavings}</strong>${detailed ? ' em relação ao cartão' : ''}</small></div></div>`;
 }
 
 function productCard(p, promotion = false) {
@@ -191,7 +210,7 @@ function productCard(p, promotion = false) {
 
 function renderHeader() {
   const group = (gender, label) => `<div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="${gender}-menu">${label} ${icons.chevron}</button><div class="submenu" id="${gender}-menu" hidden><a href="${collectionURL(gender)}">Ver todos <small>Explore a seleção</small></a><a href="${collectionURL(gender + '-arabes')}">Perfumes árabes <span aria-hidden="true">→</span></a><a href="${collectionURL(gender + '-nicho')}">Perfumes de nicho <span aria-hidden="true">→</span></a></div></div>`;
-  $('#site-header').innerHTML = `<div class="announcement"><span>SUA ESSÊNCIA. SEU ESTILO.</span><span>ATÉ 3X SEM JUROS NO CARTÃO</span></div><header class="header-shell"><div class="header-main wrap"><a class="brand" href="index.html" aria-label="VERUS — início"><img src="verus-assets/logo.webp" alt="" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="brand-tagline">SUA ESSÊNCIA. SEU ESTILO.</span></span></a><form class="search-form" action="index.html#loja" method="get" role="search"><input id="search" name="busca" type="search" autocomplete="off" placeholder="Qual será sua próxima escolha?" aria-label="Buscar produtos"><button type="submit" aria-label="Buscar">${icons.search}</button><div class="search-suggestions" id="search-suggestions" hidden></div></form><div class="header-actions"><a class="service-link" href="${whatsappURL('Olá, VERUS! Gostaria de uma ajuda para escolher.')}" target="_blank" rel="noopener">${icons.chat}<span>PODEMOS AJUDAR?<strong>Fale com a VERUS</strong></span></a><a class="bag-button" href="carrinho.html" aria-label="Ir para o carrinho">${icons.bag}<span class="bag-label">Sacola</span><span class="bag-count" id="bag-count">0</span></a><button type="button" class="mobile-menu-toggle" data-action="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">${icons.menu}</button></div></div><nav class="primary-navigation" id="primary-navigation" aria-label="Categorias"><div class="nav-inner wrap"><a class="nav-link nav-promo" href="index.html#promocoes">PROMOÇÕES</a>${group('masculinos','MASCULINOS')}${group('femininos','FEMININOS')}<a class="nav-link" href="${collectionURL('aerossois-ambientes')}">AEROSSÓIS AMBIENTES</a><a class="nav-link" href="${collectionURL('spray-corporal')}">SPRAY CORPORAL</a><a class="nav-link" href="${collectionURL('hidratantes')}">HIDRATANTES</a><div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="moda-menu">MODA ${icons.chevron}</button><div class="submenu" id="moda-menu" hidden><a href="${collectionURL('moda')}">Ver todos <small>Explore a seleção</small></a>${fashionCollections.map(([value,label]) => `<a href="${collectionURL(value)}">${label} <span aria-hidden="true">→</span></a>`).join('')}</div></div><a class="nav-link" href="index.html#kits">KITS</a></div></nav></header>`;
+  $('#site-header').innerHTML = `<div class="announcement"><span>SUA ESSÊNCIA. SEU ESTILO.</span><span>ATÉ 3X SEM JUROS NO CARTÃO</span></div><header class="header-shell"><div class="header-main wrap"><a class="brand" href="index.html" aria-label="VERUS — início"><img src="verus-assets/logo.webp" alt="" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="brand-tagline">SUA ESSÊNCIA. SEU ESTILO.</span></span></a><form class="search-form" action="index.html#loja" method="get" role="search"><input id="search" name="busca" type="search" autocomplete="off" placeholder="Qual será sua próxima escolha?" aria-label="Buscar produtos"><button type="submit" aria-label="Buscar">${icons.search}</button><div class="search-suggestions" id="search-suggestions" hidden></div></form><div class="header-actions"><a class="service-link" href="${whatsappURL('Olá, VERUS! Gostaria de uma ajuda para escolher.')}" target="_blank" rel="noopener">${icons.chat}<span>PODEMOS AJUDAR?<strong>Fale com a VERUS</strong></span></a><a class="bag-button" href="carrinho.html" aria-label="Ir para o carrinho">${icons.bag}<span class="bag-label">Sacola</span><span class="bag-count" id="bag-count">0</span></a><button type="button" class="mobile-menu-toggle" data-action="mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">${icons.menu}</button></div></div><nav class="primary-navigation" id="primary-navigation" aria-label="Categorias"><div class="nav-inner wrap"><a class="nav-link nav-promo" href="index.html#promocoes">PROMOÇÕES</a>${group('masculinos','MASCULINOS')}${group('femininos','FEMININOS')}<a class="nav-link" href="${collectionURL('aerossois-ambientes')}">AEROSSÓIS AMBIENTES</a>${showBodySprays ? `<a class="nav-link" href="${collectionURL('spray-corporal')}">SPRAY CORPORAL</a>` : ''}<a class="nav-link" href="${collectionURL('hidratantes')}">HIDRATANTES</a>${showFashion ? `<div class="nav-group"><button class="nav-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="moda-menu">MODA ${icons.chevron}</button><div class="submenu" id="moda-menu" hidden><a href="${collectionURL('moda')}">Ver todos <small>Explore a seleção</small></a>${fashionCollections.map(([value,label]) => `<a href="${collectionURL(value)}">${label} <span aria-hidden="true">→</span></a>`).join('')}</div></div>` : ''}<a class="nav-link" href="index.html#kits">KITS</a></div></nav></header>`;
   $$('.nav-group').forEach(group => {
     group.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse' && window.matchMedia('(min-width: 1001px)').matches) setMenu($('.nav-toggle', group), true);
@@ -210,7 +229,7 @@ function setMenu(button, open) {
 }
 
 function renderFooter() {
-  $('#site-footer').innerHTML = `<footer class="footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="index.html"><img src="verus-assets/logo.webp" alt="Logo VERUS" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="footer-brand-description">Perfumaria e Moda</span></span></a><p>Sua essência. Seu estilo.</p></div><div><h3>ESTAMOS NO WHATSAPP</h3><a class="footer-contact" href="${whatsappURL('Olá, VERUS! Gostaria de atendimento.')}" target="_blank" rel="noopener">${icons.chat}<span>${contacts.whatsapp}</span></a></div><div><h3>REDES SOCIAIS</h3><a class="instagram-link" href="https://www.instagram.com/${contacts.instagram}/" target="_blank" rel="noopener" aria-label="Instagram da VERUS, @${contacts.instagram}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@${contacts.instagram}</span></a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} VERUS · Perfumaria e Moda</span><span>Sua essência. Seu estilo.</span></div></div></footer><a class="whatsapp-float" href="${whatsappURL('Olá, VERUS! Gostaria de atendimento.')}" target="_blank" rel="noopener" aria-label="Falar com a VERUS pelo WhatsApp">${icons.chat}</a>`;
+  $('#site-footer').innerHTML = `<footer class="footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="index.html"><img src="verus-assets/logo.webp" alt="Logo VERUS" width="58" height="58"><span><span class="brand-name">VERUS</span><span class="footer-brand-description">Perfumaria${showFashion ? ' e Moda' : ''}</span></span></a><p>Sua essência. Seu estilo.</p></div><div><h3>ESTAMOS NO WHATSAPP</h3><a class="footer-contact" href="${whatsappURL('Olá, VERUS! Gostaria de atendimento.')}" target="_blank" rel="noopener">${icons.chat}<span>${contacts.whatsapp}</span></a></div><div><h3>REDES SOCIAIS</h3><a class="instagram-link" href="https://www.instagram.com/${contacts.instagram}/" target="_blank" rel="noopener" aria-label="Instagram da VERUS, @${contacts.instagram}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@${contacts.instagram}</span></a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} VERUS · Perfumaria${showFashion ? ' e Moda' : ''}</span><span>Sua essência. Seu estilo.</span></div></div></footer><a class="whatsapp-float" href="${whatsappURL('Olá, VERUS! Gostaria de atendimento.')}" target="_blank" rel="noopener" aria-label="Falar com a VERUS pelo WhatsApp">${icons.chat}</a>`;
 }
 
 function availableSizes(p) { return (p.sizes || '').split(',').map(size => size.trim()).filter(Boolean); }
@@ -322,6 +341,7 @@ const campaignSlides = [
   {
     "theme": "sand",
     "image": "banner-verus-oversized",
+    "fashion": true,
     "panoramicOnMobile": true,
     "label": "VERUS — Camisetas oversized. Explore a coleção.",
     "href": "index.html?colecao=oversized#loja",
@@ -348,14 +368,15 @@ const campaignSlides = [
   },
   {
     "theme": "sand",
-    "image": "banner-verus-moda",
+    "image": "banner-verus-moda-nitido",
+    "fashion": true,
     "panoramicOnMobile": true,
     "label": "Moda VERUS — Polos, regata canelada e regata oversized. Explore a coleção.",
     "href": "index.html?colecao=moda#loja",
     "width": 2079,
     "height": 756
   }
-];
+].filter(slide => showFashion || !slide.fashion);
 let slideIndex = 0;
 let carouselTimer;
 let slideRequest = 0;
@@ -570,7 +591,7 @@ function setupHome() {
   const oldProduct = location.hash.match(/^#produto-(\d+)$/);
   if (oldProduct) { location.replace(productURL(oldProduct[1])); return; }
   setupCampaign();
-  $('#featured-grid').innerHTML = ['26','12','88','22','6','7','8','15','11','31','36','42','53','54','51'].map(productByID).filter(hasPromotion).map(p => productCard(p,true)).join('');
+  $('#featured-grid').innerHTML = ['26','12','88','22','6','7','8','15','11','31','36','42','53','54','51','86','1','5','47'].map(productByID).filter(hasPromotion).map(p => productCard(p,true)).join('');
   $$('[data-photo]').forEach(el => { el.innerHTML = photo(productByID(el.dataset.photo)); });
   renderKits();
   $('#collection').innerHTML = collections.map(([value,label]) => `<option value="${value}">${label}</option>`).join('');
@@ -578,7 +599,7 @@ function setupHome() {
   const colorSelect = $('#catalogue-color');
   peruvianShirtColors.forEach(color => colorSelect.add(new Option(color,color)));
   const requestedColor = params.get('cor');
-  activeColor = peruvianShirtColors.includes(requestedColor) ? requestedColor : '';
+  activeColor = showFashion && peruvianShirtColors.includes(requestedColor) ? requestedColor : '';
   colorSelect.addEventListener('change', e => { activeColor = e.target.value;visibleLimit = 24;renderCatalogue(); });
   const legacyCollection = params.get('colecao');
   const requested = ['aerossois','ambiente'].includes(legacyCollection) ? 'aerossois-ambientes' : legacyCollection === 'casuais' ? 'camisetas' : legacyCollection;

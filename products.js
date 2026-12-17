@@ -6,6 +6,7 @@ const items = [
     "typ": "EDP",
     "size": "200ml",
     "card": 795.0,
+    "previousCard": 880,
     "category": "Perfumes de nicho masculino",
     "id": "1",
     "img": "verus-assets/perfume-1.jpg",
@@ -114,6 +115,7 @@ const items = [
     "typ": "EDP",
     "size": "100ml",
     "card": 575.0,
+    "previousCard": 670,
     "category": "Perfumes árabes feminino",
     "id": "5",
     "img": "verus-assets/perfume-5.jpg",
@@ -225,6 +227,7 @@ const items = [
     "typ": "EDP",
     "size": "100ml",
     "card": 230.0,
+    "previousCard": 325,
     "category": "Perfumes árabes feminino",
     "id": "9",
     "img": "verus-assets/perfume-9.jpg",
@@ -688,7 +691,8 @@ const items = [
     "kind": "Perfume",
     "typ": "EDP",
     "size": "100ml",
-    "card": 1300.0,
+    "card": 1328,
+    "pixPrice": 1261,
     "category": "Perfumes de nicho unissex",
     "id": "26",
     "img": "verus-assets/perfume-26.jpg",
@@ -1262,6 +1266,7 @@ const items = [
     "typ": "EDT",
     "size": "125ml",
     "card": 625.0,
+    "previousCard": 815,
     "category": "Perfumes de nicho masculino",
     "id": "47",
     "img": "verus-assets/perfume-47.jpg",
@@ -2318,6 +2323,7 @@ const items = [
     "typ": "EDP",
     "size": "100ml",
     "card": 425.0,
+    "previousCard": 510,
     "category": "Perfumes árabes masculino",
     "id": "86",
     "img": "verus-assets/perfume-86.jpg",
@@ -3115,7 +3121,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/860d46b430dd469c.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -3127,7 +3138,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/cdca137c12b2e199.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -3271,7 +3287,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/382d60e3d5899186.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -3283,7 +3304,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7ac995406be4bb64.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -3479,7 +3505,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/80c774f8f2c9f3b4.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -3491,7 +3522,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/81efe85e64b2090b.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -3687,7 +3723,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b37d688a9217fec7.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -3699,7 +3740,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/30163c93099cff2b.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -3895,7 +3941,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c71a3a8515675006.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -3907,7 +3958,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/86ae32859f32110e.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4103,7 +4159,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c6473d03a4580396.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -4115,7 +4176,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3bb20fe072896039.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4311,7 +4377,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3c5bce77314b8ea0.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4351,7 +4422,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/93e10bd60cd7f618.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4563,7 +4639,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b60ec38b22c1b5b9.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4655,7 +4736,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/63bc53f55ddeac1b.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4695,7 +4781,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/efa7885f6b48bce4.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4895,7 +4986,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/6dd2fcca85d7843a.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -4907,7 +5003,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/dac248bf574de943.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -4999,7 +5100,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7ef06af0f0b4b829.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -5011,7 +5117,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1a0187b8102bc334.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -5156,7 +5267,12 @@ const items = [
           335,
           235
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/13006165361e3788.webp",
+          "width": 335,
+          "height": 235
+        }
       },
       {
         "label": "Verso",
@@ -5211,7 +5327,12 @@ const items = [
           335,
           235
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/f2a816754fa1a006.webp",
+          "width": 335,
+          "height": 235
+        }
       },
       {
         "label": "Verso",
@@ -5266,7 +5387,12 @@ const items = [
           335,
           290
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4e6064d2c6f2ed9f.webp",
+          "width": 335,
+          "height": 290
+        }
       },
       {
         "label": "Verso",
@@ -5278,7 +5404,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/782ec9597a68c6f6.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5320,7 +5451,12 @@ const items = [
           335,
           155
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0bfb9ce6a6c3cab4.webp",
+          "width": 335,
+          "height": 155
+        }
       },
       {
         "label": "Verso",
@@ -5375,7 +5511,12 @@ const items = [
           335,
           155
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/acbbd05487fcf83c.webp",
+          "width": 335,
+          "height": 155
+        }
       },
       {
         "label": "Verso",
@@ -5425,13 +5566,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
-          0.0,
+          0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e6eabc7d1a75720a.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5445,7 +5591,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/472317a86b8eb843.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5483,12 +5634,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           443.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/00d8abc56a0e5221.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5502,7 +5658,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b8565147dfdd261c.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5539,13 +5700,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
-          0.0,
+          887,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/beb89b8455e5dd9b.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5559,7 +5725,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1e41bb553fea4666.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5597,12 +5768,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           1330.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d0d54439b511f4a6.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5616,7 +5792,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/f64c39ce4b8e2a5e.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5653,13 +5834,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
+          0,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/6da3acd5fcba32ec.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5673,7 +5859,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a8f414ca2c921fdc.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5716,7 +5907,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/06c4c85ce0361f11.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5730,7 +5926,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9d5107051e829193.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5767,13 +5968,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
+          887,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/621ceb6721a8b864.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5787,7 +5993,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b5b32796667c42c2.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5830,7 +6041,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/12662e417661a494.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -5844,7 +6060,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d0a08a3920ad265e.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -5885,7 +6106,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3d10d9453a84407d.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -5897,7 +6123,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fe4490c1f4198f52.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -5989,7 +6220,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/566b923765bf72d9.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -6001,7 +6237,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/98c9d46d8b9124b6.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -6087,7 +6328,12 @@ const items = [
         "label": "Frente",
         "src": "verus-assets/moda-fotos-limpas/140-only-jesus-can-azul-marinho-frente.webp",
         "width": 850,
-        "height": 850
+        "height": 850,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/899b6543da51746a.webp",
+          "width": 850,
+          "height": 850
+        }
       }
     ]
   },
@@ -6127,7 +6373,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4231a71eeb34b6cc.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -6207,7 +6458,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/abf48783fe705863.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -6219,7 +6475,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fde4fcd1c8d05911.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -6363,7 +6624,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/80c9d7b8cf0a9c06.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Detalhe da frente",
@@ -6371,8 +6637,8 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
-          0.0,
+          0,
+          0,
           443.5,
           443.5
         ],
@@ -6415,12 +6681,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           443.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/8246c2cc8aac40aa.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -6527,12 +6798,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           1330.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/570581e97ecf7907.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -6582,13 +6858,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
+          0,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/f876568fb8415891.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -6644,7 +6925,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fc509079059fe6e9.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -6756,7 +7042,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ff6e564633da9e07.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -6914,7 +7205,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5310c3bd6681abc0.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -7070,7 +7366,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/955e67f8737ef2f3.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -7082,7 +7383,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1971b1bcb11055c3.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -7174,7 +7480,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/183b4370d192e831.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -7434,7 +7745,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/f3ccdf4dd9238050.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -7474,7 +7790,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0f3bdefcf75cc358.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -7706,13 +8027,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
-          0.0,
+          0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0c6acc1609ac7360.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -7763,12 +8089,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           443.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/74dd8d1dbacc34a0.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -7818,13 +8149,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
-          0.0,
+          887,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5fbc79c96ea36705.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -7878,7 +8214,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/23df3ac1bee83788.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Frente",
@@ -7887,12 +8228,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           1330.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ce187db18edd1b22.webp",
+          "width": 444,
+          "height": 444
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -7929,13 +8275,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
+          0,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/95abd7b12761c8e2.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -7991,7 +8342,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3a07ace77c75d4be.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -8041,13 +8397,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
+          887,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a30fb3f8e8e1a47a.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -8101,7 +8462,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/458a01f4d54aa8fe.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -8113,7 +8479,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/40aa3c12904cd143.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -8309,7 +8680,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d735517de48c0ba8.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -8413,7 +8789,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/94f0736d2662cab6.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -8425,7 +8806,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/16926422343c1d53.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -8569,7 +8955,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/438254d25f2a1968.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -8609,7 +9000,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0aae0dfb5297929b.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Detalhe da frente",
@@ -8617,13 +9013,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          0.0,
-          512.0,
-          512.0
+          0,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/90665184dea8f90e.webp",
+          "width": 512,
+          "height": 512
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -8660,13 +9061,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          0.0,
-          512.0,
-          512.0
+          512,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/dd4c22e88d0d463c.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -8716,13 +9122,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          0.0,
-          512.0,
-          512.0
+          1024,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c9df675cf120a678.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -8772,13 +9183,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          512.0,
-          512.0,
-          512.0
+          0,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/2f249497d8e82b6a.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -8884,13 +9300,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          512.0,
-          512.0,
-          512.0
+          1024,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a3ef3c15bccabd8a.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -8944,7 +9365,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4215c5b355002337.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -8984,7 +9410,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b57dd623fc4a2a3e.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9024,7 +9455,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0176d12bee30f8c9.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9100,13 +9536,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          0.0,
-          512.0,
-          512.0
+          0,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ec5df95a07513af4.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9120,7 +9561,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e7a00417937ab19c.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9157,13 +9603,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          0.0,
-          512.0,
-          512.0
+          512,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7f0863855759fd1c.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9177,7 +9628,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d1541f14c74e2c7a.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9214,13 +9670,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          0.0,
-          512.0,
-          512.0
+          1024,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d544f5a50723d171.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9234,7 +9695,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7eaabbbaaec94182.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9271,13 +9737,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          512.0,
-          512.0,
-          512.0
+          0,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1c88261275ffff71.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9291,7 +9762,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c60f06b6fee77746.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9328,13 +9804,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          512.0,
-          512.0,
-          512.0
+          512,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/75f48f3d35f7813d.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9348,7 +9829,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/82a59d9bd8698017.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9385,13 +9871,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          512.0,
-          512.0,
-          512.0
+          1024,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/345ec3f4ee77fac3.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9405,7 +9896,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/95f990ec2f69568a.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9550,7 +10046,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/596afe337698727c.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -9562,7 +10063,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5ccce08ebce72ae4.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9602,7 +10108,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b296847c9078e42f.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9642,7 +10153,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ce9d6f99cfeee541.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9838,7 +10354,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fa9695eae1a047fb.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -9850,7 +10371,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c8568a994f4b8a6a.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -9938,13 +10464,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          0.0,
-          512.0,
-          512.0
+          0,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3cc52763202dca7e.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -9958,7 +10489,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0652a9c441e907e5.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -9995,13 +10531,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          0.0,
-          512.0,
-          512.0
+          512,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c2565c3492956d6b.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10015,7 +10556,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4997a97a386ecbc3.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10052,13 +10598,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          0.0,
-          512.0,
-          512.0
+          1024,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/74f813de9aa3ffad.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10072,7 +10623,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/48a9b050bd6ceab5.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10109,13 +10665,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          512.0,
-          512.0,
-          512.0
+          0,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/472c77e766df9517.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10129,7 +10690,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9ea7a9d003aee1a0.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10166,13 +10732,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          512.0,
-          512.0,
-          512.0
+          512,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/dacf32dba08506dd.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10186,7 +10757,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9c0091ed60087fd7.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10227,7 +10803,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b7c1dd6944dbf13b.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -10539,7 +11120,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a59d509f570259ef.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -10847,13 +11433,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          0.0,
-          512.0,
-          512.0
+          0,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5db1ddb60655b10f.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10867,7 +11458,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c5d537249d82817c.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10904,13 +11500,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          0.0,
-          512.0,
-          512.0
+          512,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b55d63bb0ce5916f.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -10924,7 +11525,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/cb7ee01bb76bfe39.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -10961,10 +11567,10 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          1024.0,
-          0.0,
-          512.0,
-          512.0
+          1024,
+          0,
+          512,
+          512
         ],
         "cleanCrop": true,
         "retouched": true
@@ -10981,7 +11587,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/054a7e8d6c0b00d0.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11018,13 +11629,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          0.0,
-          512.0,
-          512.0,
-          512.0
+          0,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/6f958059628d1cee.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -11038,7 +11654,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/31e2b8505bb51678.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11075,13 +11696,18 @@ const items = [
         "sourceWidth": 1536,
         "sourceHeight": 1024,
         "crop": [
-          512.0,
-          512.0,
-          512.0,
-          512.0
+          512,
+          512,
+          512,
+          512
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7cabf8afc6218fae.webp",
+          "width": 512,
+          "height": 512
+        }
       },
       {
         "label": "Verso",
@@ -11095,7 +11721,12 @@ const items = [
           488
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e8c714baf0b9fd3b.webp",
+          "width": 488,
+          "height": 488
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11136,7 +11767,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/614370809a26f5a2.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -11148,7 +11784,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/8195f5d1fb422e56.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11188,7 +11829,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/29aeb000e73bd1eb.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11228,7 +11874,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/807d52c63f6577bd.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11268,7 +11919,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fe0c0c8081ddc6ba.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11308,7 +11964,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c2a90bb79b703e2c.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11468,7 +12129,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9ed80355deec32a2.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11548,7 +12214,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/14ad7a659c5f6854.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -11624,13 +12295,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
-          0.0,
+          0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/d1b1ecbe1493828e.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11644,7 +12320,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/2263d805b8db9d28.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11682,12 +12363,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           443.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/81c2ee77055a4de9.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11701,7 +12387,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e06c3507ab5b90a0.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11738,13 +12429,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
-          0.0,
+          887,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/784f1c443e02c066.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11758,7 +12454,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e124c928ddb021ce.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11796,12 +12497,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           1330.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0edf0669b3a84947.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11815,7 +12521,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/873c0166f0391b37.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11852,13 +12563,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
+          0,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/13f61d8b8f61ca85.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11872,7 +12588,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9ef87aa967f70325.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11915,7 +12636,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7baae4d8e9fb12cb.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11929,7 +12655,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/440c4ebfff8a2334.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -11966,13 +12697,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
+          887,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b0fb903912937f88.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -11986,7 +12722,12 @@ const items = [
           384
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/f8e2c6c17ea4f1cd.webp",
+          "width": 368,
+          "height": 384
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -12147,7 +12888,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/74e181404d296d96.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12227,7 +12973,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/50667d8006ef950a.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12267,7 +13018,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/54194672b0fb2aac.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12307,7 +13063,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/364be1b1dace4b0f.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12387,7 +13148,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ae28b34e6e4092d5.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12427,7 +13193,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c63884cbbb4f82b2.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12467,7 +13238,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ce8ad537564d9739.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -12507,7 +13283,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a4d40d274c9fb478.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -12607,13 +13388,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
-          0.0,
+          0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/02d052cf1b124ffb.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12625,7 +13411,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/23a78ada4619a906.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -12663,12 +13454,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           443.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e5a338c6d466dab8.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12718,13 +13514,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
-          0.0,
+          887,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/aeb3e5686348418a.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12775,12 +13576,17 @@ const items = [
         "sourceHeight": 887,
         "crop": [
           1330.5,
-          0.0,
+          0,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a34a15bafac6aa06.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12830,13 +13636,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          0.0,
+          0,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1c87e533860897b2.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12892,7 +13703,12 @@ const items = [
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a381c223742740d7.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -12942,13 +13758,18 @@ const items = [
         "sourceWidth": 1774,
         "sourceHeight": 887,
         "crop": [
-          887.0,
+          887,
           443.5,
           443.5,
           443.5
         ],
         "cleanCrop": true,
-        "retouched": true
+        "retouched": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1d08f07befee442d.webp",
+          "width": 444,
+          "height": 444
+        }
       },
       {
         "label": "Verso",
@@ -13002,7 +13823,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/873c128a5354ed3a.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Frente",
@@ -13057,7 +13883,12 @@ const items = [
           242,
           250
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/3efe5335b51ce56d.webp",
+          "width": 242,
+          "height": 250
+        }
       },
       {
         "label": "Verso",
@@ -13112,7 +13943,12 @@ const items = [
           245,
           135
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ccdbd267d4a0e0c8.webp",
+          "width": 245,
+          "height": 135
+        }
       },
       {
         "label": "Verso",
@@ -13167,7 +14003,12 @@ const items = [
           225,
           300
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/6ccc73fc89fb167f.webp",
+          "width": 225,
+          "height": 300
+        }
       },
       {
         "label": "Verso",
@@ -13222,7 +14063,12 @@ const items = [
           245,
           300
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4164c508cee619c5.webp",
+          "width": 245,
+          "height": 300
+        }
       },
       {
         "label": "Verso",
@@ -13277,7 +14123,12 @@ const items = [
           245,
           250
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9b9eaeb9f83f0c3b.webp",
+          "width": 245,
+          "height": 250
+        }
       },
       {
         "label": "Verso",
@@ -13330,7 +14181,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/de0fc490ed04eed6.webp",
+          "width": 688,
+          "height": 688
+        }
       },
       {
         "label": "Verso",
@@ -13432,7 +14288,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5b8379f887affd3f.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -13471,7 +14332,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fff08bcf44965de7.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -13666,7 +14532,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/5fa279a6f4c6528b.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -13705,7 +14576,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/9374e64be71c35b1.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -13863,7 +14739,12 @@ const items = [
           283,
           218
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/4ed4375898ff4106.webp",
+          "width": 283,
+          "height": 218
+        }
       },
       {
         "label": "Verso",
@@ -13877,7 +14758,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/21edbf8c9e98fce2.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -13919,7 +14805,12 @@ const items = [
           290,
           218
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7f0a64a3ec26f432.webp",
+          "width": 290,
+          "height": 218
+        }
       },
       {
         "label": "Verso",
@@ -13933,7 +14824,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/92a09667e8b4ecf0.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -13975,7 +14871,12 @@ const items = [
           290,
           213
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/eb85cd207c785c6e.webp",
+          "width": 290,
+          "height": 213
+        }
       },
       {
         "label": "Verso",
@@ -13989,7 +14890,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fee4340fbbaa5101.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14031,7 +14937,12 @@ const items = [
           295,
           213
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/66e8fc0112707cdb.webp",
+          "width": 295,
+          "height": 213
+        }
       },
       {
         "label": "Verso",
@@ -14045,7 +14956,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/135dbeaeb128e927.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14087,7 +15003,12 @@ const items = [
           290,
           225
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/a778efa0feec4000.webp",
+          "width": 290,
+          "height": 225
+        }
       },
       {
         "label": "Verso",
@@ -14101,7 +15022,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/2eb40f6031b557c4.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14143,7 +15069,12 @@ const items = [
           295,
           225
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7fffc82e91831ed4.webp",
+          "width": 295,
+          "height": 225
+        }
       },
       {
         "label": "Verso",
@@ -14157,7 +15088,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/e09d0e2021c2d5ea.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14199,7 +15135,12 @@ const items = [
           290,
           230
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/746d962585250917.webp",
+          "width": 290,
+          "height": 230
+        }
       },
       {
         "label": "Verso",
@@ -14213,7 +15154,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7df3c45333c8c5d7.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14255,7 +15201,12 @@ const items = [
           295,
           230
         ],
-        "cleanCrop": true
+        "cleanCrop": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/28f1fe7d8c323297.webp",
+          "width": 295,
+          "height": 230
+        }
       },
       {
         "label": "Verso",
@@ -14269,7 +15220,12 @@ const items = [
           448
         ],
         "cleanCrop": true,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/2d783003083597b9.webp",
+          "width": 368,
+          "height": 448
+        }
       }
     ],
     "colorPhotoAvailable": true
@@ -14310,7 +15266,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/169ea0cd6cacd5d5.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -14338,19 +15299,18 @@ const items = [
       "GG"
     ],
     "photoLabel": "Camiseta Polo Tricô · Marrom",
-    "photoReference": true,
+    "photoReference": false,
     "gallery": [
       {
         "label": "Frente",
-        "src": "verus-assets/catalogo/183.webp",
-        "sourceWidth": 2000,
-        "sourceHeight": 1410,
-        "crop": [
-          217,
-          528,
-          718,
-          718
-        ]
+        "src": "verus-assets/moda-fotos-limpas/polo-trico-texturizado-marrom-frente.webp",
+        "width": 825,
+        "height": 1100,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/7cd5cadb65e3e73c.webp",
+          "width": 638,
+          "height": 850
+        }
       }
     ]
   },
@@ -14378,19 +15338,18 @@ const items = [
       "GG"
     ],
     "photoLabel": "Camiseta Polo Tricô · Verde",
-    "photoReference": true,
+    "photoReference": false,
     "gallery": [
       {
         "label": "Frente",
-        "src": "verus-assets/catalogo/183.webp",
-        "sourceWidth": 2000,
-        "sourceHeight": 1410,
-        "crop": [
-          217,
-          528,
-          718,
-          718
-        ]
+        "src": "verus-assets/moda-fotos-limpas/polo-trico-texturizado-verde-frente.webp",
+        "width": 825,
+        "height": 1100,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/ef090b019b7e50ee.webp",
+          "width": 638,
+          "height": 850
+        }
       }
     ]
   },
@@ -14430,7 +15389,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/2fe0709de3228187.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -14470,7 +15434,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c90413a53642885a.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -14510,7 +15479,12 @@ const items = [
           528,
           718,
           718
-        ]
+        ],
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/fa66c26533cbb4c0.webp",
+          "width": 688,
+          "height": 688
+        }
       }
     ]
   },
@@ -14620,7 +15594,12 @@ const items = [
         "src": "verus-assets/moda-fotos-limpas/regata-canelada-preta-frente.webp",
         "width": 627,
         "height": 627,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/0a76b573d27e5206.webp",
+          "width": 627,
+          "height": 627
+        }
       }
     ]
   },
@@ -14650,7 +15629,12 @@ const items = [
         "src": "verus-assets/moda-fotos-limpas/regata-canelada-off-white-frente.webp",
         "width": 627,
         "height": 627,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/b10c6eb8a9fc1548.webp",
+          "width": 627,
+          "height": 627
+        }
       }
     ]
   },
@@ -14680,7 +15664,12 @@ const items = [
         "src": "verus-assets/moda-fotos-limpas/regata-canelada-cinza-claro-frente.webp",
         "width": 627,
         "height": 627,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/256acea552c2ce39.webp",
+          "width": 627,
+          "height": 627
+        }
       }
     ]
   },
@@ -14710,7 +15699,12 @@ const items = [
         "src": "verus-assets/moda-fotos-limpas/regata-canelada-chumbo-frente.webp",
         "width": 627,
         "height": 627,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/1a47a6a0e5389e5e.webp",
+          "width": 627,
+          "height": 627
+        }
       }
     ]
   },
@@ -14739,7 +15733,12 @@ const items = [
         "src": "verus-assets/moda-fotos-limpas/regata-oversized-vinho-acabamento.webp",
         "width": 1254,
         "height": 1254,
-        "illustrative": true
+        "illustrative": true,
+        "beigePhoto": {
+          "src": "verus-assets/moda-fundo-bege/c85461fb0902019a.webp",
+          "width": 850,
+          "height": 850
+        }
       }
     ]
   }
